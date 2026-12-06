@@ -1,18 +1,25 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv, type PreviewServer, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { VitePWA } from "vite-plugin-pwa";
 import path from "path";
 
-const contactProxy = {
-  "/api/send-email": {
-    target: "https://kunaltech.vercel.app",
-    changeOrigin: true,
-  },
-};
+import { createContactHandler } from "./server/contact";
+
+function mountContactRoute(server: ViteDevServer | PreviewServer) {
+  const { mode, envDir } = server.config;
+  const contactHandler = createContactHandler(loadEnv(mode, envDir, "CONTACT_"));
+  server.middlewares.use((request, response, next) => {
+    if (request.url?.split("?", 1)[0] === "/api/send-email") {
+      void contactHandler(request, response).catch(next);
+      return;
+    }
+    next();
+  });
+}
 
 export default defineConfig({
-  server: { host: "127.0.0.1", port: 8080, proxy: contactProxy },
-  preview: { host: "127.0.0.1", proxy: contactProxy },
+  server: { host: "127.0.0.1", port: 8080 },
+  preview: { host: "127.0.0.1" },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
@@ -21,6 +28,11 @@ export default defineConfig({
 
   plugins: [
     react(),
+    {
+      name: "portfolio-contact-route",
+      configureServer: mountContactRoute,
+      configurePreviewServer: mountContactRoute,
+    },
     {
       name: "preview-prerendered-routes",
       configurePreviewServer(server) {

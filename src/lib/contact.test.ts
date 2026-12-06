@@ -62,6 +62,11 @@ describe("email API contract (mock transport; no real emails)", () => {
     await expect(sendContact(values)).rejects.toThrow("Please try later.");
     await expect(sendContact(values)).rejects.toThrow("Failed to send");
   });
+  it("requires an explicit success response before showing confirmation", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) }));
+    await expect(sendContact(values)).rejects.toThrow("Failed to send");
+  });
+
   it("preserves network and cancellation failures", async () => {
     vi.stubGlobal(
       "fetch",

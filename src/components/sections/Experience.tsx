@@ -1,7 +1,6 @@
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { useEffect } from "react";
-import OfferLetterPreview from "@/components/OfferLetterPreview";
 import {
   Briefcase,
   Calendar,
@@ -48,18 +47,13 @@ type ExperienceEntry =
       duration: string;
       description: string;
       skills: string[];
-      offerLetterImage?: string;
       current?: boolean;
-      offerLetterRedacted?: boolean;
-      offerLetterCompensation?: "salary" | "stipend";
     }
   | {
       type: "grouped";
       company: string;
       totalDuration: string;
       roles: Role[];
-      offerLetterImage?: string;
-      offerLetterRedacted?: boolean;
     };
 
 const EXPERIENCE: ExperienceEntry[] = [
@@ -72,15 +66,11 @@ const EXPERIENCE: ExperienceEntry[] = [
       "Working as a Front-End Developer at IDSSPL Technologies Pvt. Ltd. in Goregaon East, Mumbai.",
     skills: ["Frontend Development"],
     current: true,
-    offerLetterImage: "/exp/idsspl-redacted.webp",
-    offerLetterRedacted: true,
   },
   {
     type: "grouped",
     company: "Oohpoint",
     totalDuration: "Jan 2025 - Dec 2025 · Mumbai (On-site)",
-    offerLetterImage: "/exp/oohpoint-redacted.webp",
-    offerLetterRedacted: true,
     roles: [
       {
         role: "Junior Software Engineer",
@@ -111,9 +101,6 @@ const EXPERIENCE: ExperienceEntry[] = [
       "Responsive Design",
       "Client Projects",
     ],
-    offerLetterImage: "/exp/nestcraft-redacted.webp",
-    offerLetterRedacted: true,
-    offerLetterCompensation: "stipend",
   },
 ];
 
@@ -175,12 +162,6 @@ const GroupedCard = ({
         ))}
       </div>
     </div>
-    {entry.offerLetterRedacted && entry.offerLetterImage && (
-      <OfferLetterPreview
-        image={entry.offerLetterImage}
-        company={entry.company}
-      />
-    )}
   </motion.div>
 );
 
@@ -224,13 +205,6 @@ const SingleCard = ({
           </span>
         ))}
       </div>
-    )}
-    {entry.offerLetterRedacted && entry.offerLetterImage && (
-      <OfferLetterPreview
-        image={entry.offerLetterImage}
-        company={entry.company}
-        compensation={entry.offerLetterCompensation}
-      />
     )}
   </motion.div>
 );

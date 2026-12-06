@@ -102,7 +102,7 @@ export default function Contact() {
     controller.current = request;
     setSending(true);
     setError("");
-    const timeout = window.setTimeout(() => request.abort(), 12000);
+    const timeout = window.setTimeout(() => request.abort(), 20000);
     try {
       await sendContact(values, request.signal);
       lastSent.current = Date.now();

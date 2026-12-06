@@ -41,15 +41,6 @@
       ]
     },
     {
-      "source": "/exp/:path*",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    },
-    {
       "source": "/sw.js",
       "headers": [
         {

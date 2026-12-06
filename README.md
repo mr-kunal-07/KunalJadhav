@@ -41,17 +41,13 @@ This setup does not create a Firestore database, deploy security rules, or write
 
 ## Email delivery
 
-The live site posts JSON `{ name, email, message }` to `/api/send-email`. The local frontend uses that same contract. Both Vite development and Vite preview proxy this specific path to the existing live site. A successful valid submission sends real email through that service.
+The contact form sends messages through this project's `/api/send-email` route. Vite development, Vite preview and Vercel use the same handler. Gmail receives the message in the configured account, and replies go to the visitor's email address.
 
-The private production email implementation and credentials are not accessible from the public website and are not included here. A standalone production deployment needs a compatible `/api/send-email` backend, or `VITE_CONTACT_API_URL` pointing to a backend that permits the frontend origin. See `.env.example`; never expose server secrets through `VITE_` variables.
+1. Enable Google 2-Step Verification and create a dedicated [Google App Password](https://support.google.com/accounts/answer/185833).
+2. Locally, add `CONTACT_GMAIL_USER` and `CONTACT_GMAIL_APP_PASSWORD` to the ignored `.env.local` file and restart Vite.
+3. On Vercel, add the same variables under the project's [Environment Variables](https://vercel.com/docs/environment-variables/managing-environment-variables), then deploy the updated project.
 
-For Node installations behind a corporate certificate authority, use the OS certificate store without disabling TLS checks, for example with a Node release supporting:
-
-```powershell
-node --use-system-ca node_modules/vite/bin/vite.js --port 8086
-```
-
-The form includes validation, remaining-character count, focus on invalid fields, sending/error/success states, timeout cancellation, form reset and a one-minute cooldown after success. Browser checks used invalid submissions only; email transport tests use mocked responses and send no messages.
+For Node installations behind a corporate certificate authority, use the OS certificate store with `node --use-system-ca node_modules/vite/bin/vite.js`.
 
 ## Content and assets
 
@@ -61,28 +57,27 @@ The form includes validation, remaining-character count, focus on invalid fields
 - `src/lib/contact.ts`: validation and email API request.
 - `src/pages/Resume.tsx`: résumé route.
 - `src/index.css`, `src/fonts.css`: theme, design tokens and locally hosted reference fonts.
-- `assets/source/`: seven source images used by `npm run optimize:images`, kept outside the deployed public directory.
+- `assets/source/`: four source images used by `npm run optimize:images`, kept outside the deployed public directory.
 - `public/hero/`, `public/about-portrait-*.webp`: responsive portrait and carousel images.
-- `public/exp/`: redacted offer-letter images and thumbnails used by the current experience entries.
 - `public/Kunal.pdf`, `favicon.ico`, PWA icons and `public/fonts/`: local copies of the live assets.
 
-Oohpoint uses a redacted first-page preview from the owner's supplied offer letter. Social metadata uses a purpose-built 1200×630 preview at `/social/kunal-jadhav.jpg`. Only required source images are retained; responsive WebP derivatives serve the carousel, About portrait and letter previews.
+Social metadata uses a 1200×630 preview at `/social/kunal-jadhav.jpg`. Responsive WebP images serve the carousel and About portrait.
 
 The About profile links to the owner's GitHub, LinkedIn and Gmail. The Multi AI achievement's certificate URL is retained from the source site.
 
-The current role is Front-End Developer at IDSSPL Technologies Pvt. Ltd., starting 6 July 2026, as confirmed by the supplied offer letter. Hero, About and Experience reflect this update; Oohpoint runs from January through December 2025 per the owner's instruction. `assets/source/idsspl-redacted.png` and `assets/source/oohpoint-redacted.png` contain only the first pages, with salary amounts (including the IDSSPL amount in words) permanently removed. Surrounding compensation, probation and payment terms remain visible. IDSSPL, Oohpoint and Nestcraft previews open in keyboard-accessible dialogs; full images load only after opening. The original offer PDFs are not included in the site.
+The current role is Front-End Developer at IDSSPL Technologies Pvt. Ltd., starting 6 July 2026. Hero, About and Experience reflect this update; Oohpoint runs from January through December 2025 per the owner's instruction.
 
 ## SEO and performance
 
-`npm run build` creates complete HTML for the homepage, résumé and 404 page using the same React components as the browser. React hydrates that HTML on matching routes. Main portfolio sections use synchronous imports so theme updates cannot interrupt a pending lazy hydration boundary. Images below the hero remain lazy-loaded, and full offer letters load on demand.
+`npm run build` creates complete HTML for the homepage, résumé and 404 page using the same React components as the browser. React hydrates that HTML on matching routes. Main portfolio sections use synchronous imports so theme updates cannot interrupt a pending lazy hydration boundary. Images below the hero remain lazy-loaded.
 
 - `src/data/seo.ts`: page titles, descriptions, canonical domain and Person / WebSite / ProfilePage structured data.
 - `src/components/PageSeo.tsx`: keeps metadata accurate during client navigation.
 - `scripts/build.mjs`: pre-renders routes and regenerates service-worker revisions after writing the HTML.
 - `public/sitemap.xml`: homepage, résumé and articles page; section fragments are not separate pages.
 - `public/robots.txt`: crawl guidance and sitemap location.
-- `vercel.json`: résumé rewrite, asset cache headers and noindex headers for offer-letter images.
-- `scripts/optimize-images.mjs`: regenerates responsive WebP portraits, letter thumbnails and the social preview from local sources. Run `npm run optimize:images` after replacing source images.
+- `vercel.json`: résumé rewrite and asset cache headers.
+- `scripts/optimize-images.mjs`: regenerates responsive WebP portraits and the social preview from local sources. Run `npm run optimize:images` after replacing source images.
 
 The canonical production domain is `https://kunaltech.vercel.app`. If it changes, update `src/data/seo.ts`, `index.html`, `public/sitemap.xml` and `public/robots.txt` together. Use `npm run build` for deployment; `build:dev` is not the SEO production build.
 
