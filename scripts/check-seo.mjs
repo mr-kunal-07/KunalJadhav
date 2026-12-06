@@ -39,7 +39,8 @@ for (const [file, route, indexable] of [["index.html", "/", true], ["kunal-resum
     assert.equal(document.querySelector('link[as="image"]').getAttribute("href"), "/hero/developer-768.webp");
     assert.equal(document.querySelector('img[fetchpriority="high"]').getAttribute("src"), "/hero/developer-768.webp");
     assert.equal(document.querySelector('link[as="image"]').getAttribute("imagesrcset"), document.querySelector('img[fetchpriority="high"]').getAttribute("srcset"), "Hero preload must match responsive image candidates");
-    assert.equal(document.querySelectorAll("dialog img").length, 0, "Full letters should load only after opening");
+    assert.equal(document.querySelectorAll("#home img").length, 1, "Only the initial carousel image should be rendered");
+    assert.ok(document.querySelector("#projects details summary"), "Project details must be present in the rendered HTML");
   } else assert.equal(document.querySelector('script[type="application/ld+json"]'), null);
   console.log(`SEO checks passed: ${route}`);
 }
@@ -52,4 +53,4 @@ assert.equal(social.width, 1200);
 assert.equal(social.height, 630);
 for (const image of ["hero/developer-768.webp", "about-portrait-768.webp"]) assert.ok((await stat(`dist/${image}`)).size < 100000, `${image} image budget exceeded`);
 assert.ok((await readFile("dist/sw.js", "utf8")).includes("kunal-resume/index.html"), "Offline revisions should include prerendered pages");
-console.log("Sitemap, robots, social image, deferred letters and image budgets passed.");
+console.log("Sitemap, robots, social image, and image budgets passed.");

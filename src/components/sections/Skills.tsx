@@ -1,60 +1,11 @@
-import React, { memo, useEffect } from "react";
-import { motion, useAnimation } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import React, { memo } from "react";
+import AnimatedSection from "@/components/AnimatedSection";
 
-// ── react-icons/si — verified correct export names ───────────────────────────
-import {
-  SiJavascript,
-  SiTypescript,
-  SiReact,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiExpress,
-  SiMongodb,
-  SiPostgresql,
-  SiGit,
-  SiHtml5,
-  SiCss,
-  SiTailwindcss,
-  SiRedux,
-  SiRedis,
-  SiVercel,
-  SiDocker,
-  SiFirebase,
-} from "react-icons/si";
-
-// ── lucide-react — concept / abstract icons only ─────────────────────────────
-import {
-  Network,
-  Shield,
-  Key,
-  Lock,
-  Globe,
-  Radio,
-  Database,
-  TrendingUp,
-  BookOpen,
-  Layers,
-  Rocket,
-  Gauge,
-  Eye,
-  Scissors,
-  Image,
-  Activity,
-  Zap,
-  Brain,
-  TreePine,
-  Code2,
-  Bell,
-} from "lucide-react";
-
-// ─────────────────────────────────────────────────────────────────────────────
-// TYPES
-// ─────────────────────────────────────────────────────────────────────────────
+import { SiDocker, SiNodedotjs, SiReact } from "react-icons/si";
+import { Code2, Database, Gauge, Layers, Rocket } from "lucide-react";
 
 interface SkillItem {
   label: string;
-  icon: React.ReactElement;
   color: string;
 }
 
@@ -66,16 +17,7 @@ interface SkillCategory {
   items: SkillItem[];
 }
 
-const S = 13;
-const skill = (
-  label: string,
-  icon: React.ReactElement,
-  color: string,
-): SkillItem => ({ label, icon, color });
-
-// ─────────────────────────────────────────────────────────────────────────────
-// SKILLS DATA
-// ─────────────────────────────────────────────────────────────────────────────
+const skill = (label: string, color: string): SkillItem => ({ label, color });
 
 const SKILLS: SkillCategory[] = [
   {
@@ -84,15 +26,15 @@ const SKILLS: SkillCategory[] = [
     headerColor: "text-orange-400",
     headerBg: "bg-orange-400/10",
     items: [
-      skill("JavaScript", <SiJavascript size={S} />, "#F7DF1E"),
-      skill("TypeScript", <SiTypescript size={S} />, "#3178C6"),
-      skill("React JS", <SiReact size={S} />, "#61DAFB"),
-      skill("Next JS", <SiNextdotjs size={S} />, "#FFFFFF"),
-      skill("Node JS", <SiNodedotjs size={S} />, "#339933"),
-      skill("Express JS", <SiExpress size={S} />, "#CCCCCC"),
-      skill("REST APIs", <Network size={S} />, "#6BA539"),
-      skill("MongoDB", <SiMongodb size={S} />, "#47A248"),
-      skill("Git", <SiGit size={S} />, "#F05032"),
+      skill("JavaScript", "#F7DF1E"),
+      skill("TypeScript", "#3178C6"),
+      skill("React JS", "#61DAFB"),
+      skill("Next JS", "#FFFFFF"),
+      skill("Node JS", "#339933"),
+      skill("Express JS", "#CCCCCC"),
+      skill("REST APIs", "#6BA539"),
+      skill("MongoDB", "#47A248"),
+      skill("Git", "#F05032"),
     ],
   },
   {
@@ -101,11 +43,11 @@ const SKILLS: SkillCategory[] = [
     headerColor: "text-blue-400",
     headerBg: "bg-blue-400/10",
     items: [
-      skill("HTML", <SiHtml5 size={S} />, "#E34F26"),
-      skill("CSS", <SiCss size={S} />, "#1572B6"),
-      skill("Tailwind CSS", <SiTailwindcss size={S} />, "#06B6D4"),
-      skill("Redux Toolkit", <SiRedux size={S} />, "#764ABC"),
-      skill("PWA", <Globe size={S} />, "#5A0FC8"),
+      skill("HTML", "#E34F26"),
+      skill("CSS", "#1572B6"),
+      skill("Tailwind CSS", "#06B6D4"),
+      skill("Redux Toolkit", "#764ABC"),
+      skill("PWA", "#5A0FC8"),
     ],
   },
   {
@@ -114,13 +56,13 @@ const SKILLS: SkillCategory[] = [
     headerColor: "text-green-400",
     headerBg: "bg-green-400/10",
     items: [
-      skill("REST API Design", <Network size={S} />, "#6BA539"),
-      skill("WebSockets", <Radio size={S} />, "#848484"),
-      skill("Authentication", <Lock size={S} />, "#607D8B"),
-      skill("Authorization", <Shield size={S} />, "#607D8B"),
-      skill("JWT", <Key size={S} />, "#D63AFF"),
-      skill("OAuth", <Key size={S} />, "#4285F4"),
-      skill("Webhooks", <Bell size={S} />, "#FF9800"),
+      skill("REST API Design", "#6BA539"),
+      skill("WebSockets", "#848484"),
+      skill("Authentication", "#607D8B"),
+      skill("Authorization", "#607D8B"),
+      skill("JWT", "#D63AFF"),
+      skill("OAuth", "#4285F4"),
+      skill("Webhooks", "#FF9800"),
     ],
   },
   {
@@ -129,8 +71,8 @@ const SKILLS: SkillCategory[] = [
     headerColor: "text-cyan-400",
     headerBg: "bg-cyan-400/10",
     items: [
-      skill("Docker", <SiDocker size={S} />, "#2496ED"),
-      skill("Vercel", <SiVercel size={S} />, "#FFFFFF"),
+      skill("Docker", "#2496ED"),
+      skill("Vercel", "#FFFFFF"),
     ],
   },
   {
@@ -139,9 +81,9 @@ const SKILLS: SkillCategory[] = [
     headerColor: "text-indigo-400",
     headerBg: "bg-indigo-400/10",
     items: [
-      skill("Firebase", <SiFirebase size={S} />, "#FFCA28"),
-      skill("MongoDB", <SiMongodb size={S} />, "#47A248"),
-      skill("PostgreSQL", <SiPostgresql size={S} />, "#4169E1"),
+      skill("Firebase", "#FFCA28"),
+      skill("MongoDB", "#47A248"),
+      skill("PostgreSQL", "#4169E1"),
     ],
   },
   {
@@ -150,11 +92,11 @@ const SKILLS: SkillCategory[] = [
     headerColor: "text-purple-400",
     headerBg: "bg-purple-400/10",
     items: [
-      skill("MVC", <Layers size={S} />, "#78909C"),
-      skill("Event Driven Architecture", <Zap size={S} />, "#FFA726"),
-      skill("RESTful Architecture", <Network size={S} />, "#6BA539"),
-      skill("Scalable Systems", <TrendingUp size={S} />, "#42A5F5"),
-      skill("Design Patterns", <BookOpen size={S} />, "#8D6E63"),
+      skill("MVC", "#78909C"),
+      skill("Event Driven Architecture", "#FFA726"),
+      skill("RESTful Architecture", "#6BA539"),
+      skill("Scalable Systems", "#42A5F5"),
+      skill("Design Patterns", "#8D6E63"),
     ],
   },
   {
@@ -163,12 +105,12 @@ const SKILLS: SkillCategory[] = [
     headerColor: "text-amber-400",
     headerBg: "bg-amber-400/10",
     items: [
-      skill("Performance Optimization", <Gauge size={S} />, "#FFCA28"),
-      skill("Lazy Loading", <Eye size={S} />, "#42A5F5"),
-      skill("Code Splitting", <Scissors size={S} />, "#FF7043"),
-      skill("Image Optimization", <Image size={S} />, "#26C6DA"),
-      skill("Caching", <SiRedis size={S} />, "#FF4438"),
-      skill("Core Web Vitals", <Activity size={S} />, "#4285F4"),
+      skill("Performance Optimization", "#FFCA28"),
+      skill("Lazy Loading", "#42A5F5"),
+      skill("Code Splitting", "#FF7043"),
+      skill("Image Optimization", "#26C6DA"),
+      skill("Caching", "#FF4438"),
+      skill("Core Web Vitals", "#4285F4"),
     ],
   },
   {
@@ -177,90 +119,50 @@ const SKILLS: SkillCategory[] = [
     headerColor: "text-violet-400",
     headerBg: "bg-violet-400/10",
     items: [
-      skill("Algorithms", <Brain size={S} />, "#AB47BC"),
-      skill("Data Structures", <TreePine size={S} />, "#66BB6A"),
-      skill("OOP", <Layers size={S} />, "#42A5F5"),
-      skill("Functional Programming", <Code2 size={S} />, "#7E57C2"),
-      skill("Code Reviews", <Eye size={S} />, "#78909C"),
-      skill("Documentation", <BookOpen size={S} />, "#8D6E63"),
+      skill("Algorithms", "#AB47BC"),
+      skill("Data Structures", "#66BB6A"),
+      skill("OOP", "#42A5F5"),
+      skill("Functional Programming", "#7E57C2"),
+      skill("Code Reviews", "#78909C"),
+      skill("Documentation", "#8D6E63"),
     ],
   },
 ];
-
-const CARD_VARIANTS = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.45, ease: "easeOut" as const },
-  }),
-};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SUB-COMPONENTS
 // ─────────────────────────────────────────────────────────────────────────────
 
-const SectionTitle = memo(() => {
-  const controls = useAnimation();
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
-
-  useEffect(() => {
-    if (inView)
-      controls.start({ opacity: 1, y: 0, transition: { duration: 0.6 } });
-  }, [controls, inView]);
-
-  return (
-    <motion.div ref={ref} initial={{ opacity: 0, y: 20 }} animate={controls}>
-      <h2 className="section-title">
-        <span className="gradient-text">My Skills</span>
-      </h2>
-      <motion.div
-        className="w-24 h-0.5 bg-gradient-to-r from-foreground/50 to-transparent mb-8 mt-2"
-        style={{ transformOrigin: "left" }}
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.3, duration: 0.8 }}
-      />
-    </motion.div>
-  );
-});
-SectionTitle.displayName = "SectionTitle";
+const SectionTitle = () => (
+  <AnimatedSection>
+    <h2 className="section-title">
+      <span className="gradient-text">My Skills</span>
+    </h2>
+    <div aria-hidden="true" className="mb-8 mt-2 h-0.5 w-24 bg-gradient-to-r from-foreground/50 to-transparent" />
+  </AnimatedSection>
+);
 
 const SkillItemRow = memo(
-  ({ item, delay }: { item: SkillItem; delay: number }) => (
-    <motion.li
-      initial={{ opacity: 0, x: -8 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: "0px 0px -40px 0px" }}
-      transition={{ delay, duration: 0.25 }}
+  ({ item }: { item: SkillItem }) => (
+    <li
       className="text-sm text-muted-foreground flex items-center gap-2
       transition-colors duration-200 group-hover:text-foreground/80"
-      aria-label={item.label}
     >
       <span
-        className="flex-shrink-0 opacity-80 group-hover:opacity-100 transition-opacity duration-200"
-        style={{ color: item.color }}
+        className="h-1.5 w-1.5 shrink-0 rounded-full"
+        style={{ backgroundColor: item.color }}
         aria-hidden="true"
-      >
-        {item.icon}
-      </span>
+      />
       {item.label}
-    </motion.li>
+    </li>
   ),
 );
 SkillItemRow.displayName = "SkillItemRow";
 
 const SkillCard = memo(
   ({ category, index }: { category: SkillCategory; index: number }) => (
-    <motion.article
-      custom={index}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-      variants={CARD_VARIANTS}
-      whileHover={{ y: -6, scale: 1.02, transition: { duration: 0.18 } }}
-      className="glass-card group cursor-default"
+    <article
+      className="glass-card section-reveal group cursor-default"
       aria-labelledby={`skill-cat-${index}`}
     >
       <div className="flex items-center gap-3 mb-4">
@@ -281,15 +183,11 @@ const SkillCard = memo(
       </div>
 
       <ul className="space-y-2" role="list">
-        {category.items.map((item, si) => (
-          <SkillItemRow
-            key={item.label}
-            item={item}
-            delay={Math.min(index * 0.06 + si * 0.04, 0.8)}
-          />
+        {category.items.map((item) => (
+          <SkillItemRow key={item.label} item={item} />
         ))}
       </ul>
-    </motion.article>
+    </article>
   ),
 );
 SkillCard.displayName = "SkillCard";
@@ -301,7 +199,7 @@ SkillCard.displayName = "SkillCard";
 const Skills = memo(() => (
   <section className="mt-16" aria-label="Skills">
     <SectionTitle />
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div className="skills-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {SKILLS.map((category, i) => (
         <SkillCard key={category.category} category={category} index={i} />
       ))}

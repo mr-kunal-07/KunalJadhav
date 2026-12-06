@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import {
   Briefcase,
   Home,
@@ -90,13 +90,13 @@ function Header() {
     setCanInstall(false);
   };
   return (
-    <header className="py-6 w-full fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-md border-b border-border">
+    <header className="py-6 w-full fixed top-0 left-0 right-0 z-40 bg-background/95 border-b border-border">
       <div className="max-w-7xl mx-auto px-6 flex flex-wrap sm:flex-nowrap justify-between items-center gap-2">
         <a
           href="#"
           aria-label="Kunal Jadhav - Home"
           className="text-2xl font-medium"
-          style={{ fontFamily: "var(--font-mono)" }}
+          style={{ fontFamily: "var(--font-heading)" }}
         >
           <span className="gradient-text">Kunal</span>
         </a>
@@ -133,7 +133,7 @@ function FloatingNav() {
         setBottom(Math.max(24, window.innerHeight - top - 20));
       });
     };
-    update();
+    if (window.scrollY > 0) update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
@@ -197,11 +197,11 @@ export default function Index() {
       <a href="#main-content" className="skip-link">Skip to content</a>
       <main id="main-content">
         <Hero />
-        <Experience />
-        <About />
-        <Projects />
-        <Articles />
-        <Contact />
+        <Suspense fallback={null}><Experience /></Suspense>
+        <Suspense fallback={null}><About /></Suspense>
+        <Suspense fallback={null}><Projects /></Suspense>
+        <Suspense fallback={null}><Articles /></Suspense>
+        <Suspense fallback={null}><Contact /></Suspense>
       </main>
       <FloatingNav />
       <BackToTop />

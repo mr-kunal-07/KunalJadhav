@@ -39,7 +39,7 @@
     --secondary-foreground: 0 0% 9%;
 
     --muted: 0 0% 93%;
-    --muted-foreground: 0 0% 45%;
+    --muted-foreground: 0 0% 39%;
 
     --accent: 0 0% 93%;
     --accent-foreground: 0 0% 9%;
@@ -74,7 +74,7 @@
     --secondary-foreground: 0 0% 95%;
 
     --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 55%;
+    --muted-foreground: 0 0% 64%;
 
     --accent: 0 0% 12%;
     --accent-foreground: 0 0% 95%;
@@ -156,159 +156,24 @@
     @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-transparent text-foreground border border-border transition-all duration-200 hover:border-foreground/30;
   }
 
-  .hero-wave-field {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent,
-      black 18%,
-      black 82%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      black 18%,
-      black 82%,
-      transparent
-    );
+  .hero {
+    padding-block: clamp(7.5rem, 17vw, 13rem) 5rem;
+    background: radial-gradient(ellipse at 72% 40%, hsl(var(--foreground) / 0.05), transparent 63%);
   }
 
-  .hero-wave {
-    position: absolute;
-    width: 140%;
-    height: 90%;
-    left: -20%;
-    top: 5%;
-    overflow: visible;
-    fill: none;
-    stroke: currentColor;
-    color: hsl(var(--foreground));
-    opacity: 0;
-    animation: hero-wave-flow 12s ease-in-out infinite;
-    animation-delay: -2s;
+  .hero-photo {
+    background: hsl(var(--card));
+    box-shadow: 0 12px 36px hsl(var(--foreground) / 0.09);
   }
 
-  .hero-wave-secondary {
-    --wave-flip: -1;
-    color: hsl(var(--foreground) / 0.55);
-    animation-delay: -8s;
+  @keyframes hero-photo-appear {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
   }
 
-  .hero-wave-halo {
-    stroke-width: 70;
-    stroke-opacity: 0.09;
-    filter: blur(16px);
-  }
-
-  .hero-wave-light {
-    stroke-width: 16;
-    stroke-opacity: 0.12;
-    filter: blur(5px);
-  }
-
-  .hero-wave-edge {
-    stroke-width: 1;
-    stroke-opacity: 0.16;
-  }
-
-  @keyframes hero-wave-flow {
-    0%,
-    100% {
-      opacity: 0;
-      transform: translate3d(-14%, 8%, 0) rotate(-6deg)
-        scaleY(var(--wave-flip, 1));
-    }
-    35% {
-      opacity: 0.9;
-    }
-    65% {
-      opacity: 0.65;
-    }
-    90% {
-      opacity: 0;
-      transform: translate3d(14%, -8%, 0) rotate(6deg)
-        scaleY(var(--wave-flip, 1));
-    }
-  }
-
-  .hero-name-shine {
-    background: linear-gradient(
-      110deg,
-      hsl(var(--foreground)) 35%,
-      hsl(var(--muted-foreground)) 47%,
-      hsl(var(--foreground)) 59%
-    );
-    background-size: 250% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: hero-name-shimmer 8s ease-in-out infinite;
-  }
-
-  .hero-photo-shine {
-    box-shadow:
-      0 0 0 1px hsl(var(--foreground) / 0.06),
-      0 12px 48px hsl(var(--foreground) / 0.08);
-  }
-
-  .hero-photo-shine::after {
-    content: "";
-    position: absolute;
-    inset: -40% -70%;
-    pointer-events: none;
-    z-index: 1;
-    background: linear-gradient(
-      110deg,
-      transparent 43%,
-      rgb(255 255 255 / 0.13) 50%,
-      transparent 57%
-    );
-    transform: translateX(-70%);
-    animation: hero-photo-shimmer 9s ease-in-out infinite;
-  }
-
-  @keyframes hero-name-shimmer {
-    0%,
-    25% {
-      background-position: 100% 0;
-    }
-    65%,
-    100% {
-      background-position: 0% 0;
-    }
-  }
-
-  @keyframes hero-photo-shimmer {
-    0%,
-    55% {
-      transform: translateX(-70%);
-    }
-    90%,
-    100% {
-      transform: translateX(70%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-wave-field {
-      display: none;
-    }
-    .hero-wave {
-      animation: none;
-    }
-    .hero-name-shine {
-      animation: none;
-      background: none;
-      color: hsl(var(--foreground));
-    }
-    .hero-photo-shine::after {
-      animation: none;
-      display: none;
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo-enter {
+      animation: hero-photo-appear 220ms ease-out both;
     }
   }
 
@@ -328,5 +193,101 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  .project-details > summary {
+    list-style: none;
+  }
+
+  .project-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @keyframes project-appear {
+    from { transform: translateY(5px); }
+    to { transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card,
+    .project-link {
+      transition: transform 180ms ease-out;
+    }
+
+    .project-chevron {
+      transition: transform 180ms ease-out;
+    }
+
+    .project-details[open] .project-chevron {
+      transform: rotate(180deg);
+    }
+
+    .project-details[open] .project-detail-copy,
+    .enter-motion {
+      animation: project-appear 180ms ease-out both;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .project-link:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .dock-icon {
+      transition: transform 170ms ease-out;
+    }
+
+    .dock-icon:hover,
+    .dock-icon:focus-visible {
+      transform: translateY(-3px) scale(1.08);
+    }
+
+    @supports (animation-timeline: view()) {
+      .section-reveal {
+        animation: project-appear linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 22%;
+      }
+    }
+  }
+
+  main > section[id] {
+    scroll-margin-block-start: 5.5rem;
+  }
+}
+
+@layer components {
+  /* Use the last rendered height once it is known, especially after filtering. */
+  .skills-grid,
+  .project-list {
+    content-visibility: auto;
+  }
+
+  .skills-grid {
+    contain-intrinsic-block-size: auto 135rem;
+  }
+
+  .project-list {
+    contain-intrinsic-block-size: auto 100rem;
+  }
+
+  @media (min-width: 640px) {
+    .skills-grid { contain-intrinsic-block-size: auto 74rem; }
+    .project-list { contain-intrinsic-block-size: auto 60rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .skills-grid { contain-intrinsic-block-size: auto 55rem; }
+    .project-list { contain-intrinsic-block-size: auto 38rem; }
   }
 }

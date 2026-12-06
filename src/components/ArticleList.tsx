@@ -4,8 +4,8 @@ import ArticleStats from "@/components/ArticleStats";
 
 const gridClass = "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3";
 
-export default function ArticleList({ limit }: { limit?: number }) {
-  const { articles: allArticles, loading, error } = useArticles();
+export default function ArticleList({ limit, ready = true }: { limit?: number; ready?: boolean }) {
+  const { articles: allArticles, loading, error } = useArticles(ready);
   const articles = limit === undefined ? allArticles : allArticles.slice(0, limit);
 
   if (loading) return <p role="status" className="rounded-2xl border border-border p-8 text-muted-foreground">Loading articles…</p>;

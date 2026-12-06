@@ -1,36 +1,9 @@
-import { motion, useAnimation } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { useEffect } from "react";
+import AnimatedSection from "@/components/AnimatedSection";
 import {
   Briefcase,
   Calendar,
   TrendingUp,
 } from "lucide-react";
-
-const AnimatedSection = ({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
-  const controls = useAnimation();
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
-  useEffect(() => {
-    if (inView)
-      controls.start({ opacity: 1, y: 0, transition: { duration: 0.6 } });
-  }, [controls, inView]);
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={controls}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-};
 
 type Role = {
   role: string;
@@ -110,10 +83,8 @@ const GroupedCard = ({
 }: {
   entry: Extract<ExperienceEntry, { type: "grouped" }>;
 }) => (
-  <motion.div
-    whileHover={{ y: -4, boxShadow: "0 20px 40px -15px rgba(0,0,0,0.2)" }}
-    transition={{ duration: 0.2 }}
-    className="glass-card group cursor-default"
+  <div
+    className="glass-card section-reveal group cursor-default"
   >
     <div className="flex items-center gap-2 mb-1">
       <Briefcase size={16} className="text-muted-foreground" />
@@ -134,7 +105,7 @@ const GroupedCard = ({
             <div className="flex items-center gap-2 mb-0.5">
               <h3 className="text-base font-bold text-foreground">{r.role}</h3>
               {idx === 0 && entry.roles.length > 1 && (
-                <span className="flex items-center gap-0.5 text-[10px] font-semibold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded-full">
+                <span className="flex items-center gap-0.5 text-[10px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded-full">
                   <TrendingUp size={10} /> Promoted
                 </span>
               )}
@@ -162,7 +133,7 @@ const GroupedCard = ({
         ))}
       </div>
     </div>
-  </motion.div>
+  </div>
 );
 
 /* ─── Single Card ─── */
@@ -171,10 +142,8 @@ const SingleCard = ({
 }: {
   entry: Extract<ExperienceEntry, { type: "single" }>;
 }) => (
-  <motion.div
-    whileHover={{ y: -4, boxShadow: "0 20px 40px -15px rgba(0,0,0,0.2)" }}
-    transition={{ duration: 0.2 }}
-    className="glass-card group"
+  <div
+    className="glass-card section-reveal group"
   >
     <div className="flex items-center gap-2 mb-2">
       <Briefcase size={16} className="text-muted-foreground" />
@@ -185,7 +154,7 @@ const SingleCard = ({
     <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-foreground/90">
       {entry.role}
       {entry.current && (
-        <span className="ml-2 inline-block rounded-full bg-emerald-500/10 px-2 py-0.5 align-middle text-[10px] font-semibold text-emerald-500">
+        <span className="ml-2 inline-block rounded-full bg-emerald-500/10 px-2 py-0.5 align-middle text-[10px] font-semibold text-emerald-800 dark:text-emerald-300">
           Current
         </span>
       )}
@@ -206,7 +175,7 @@ const SingleCard = ({
         ))}
       </div>
     )}
-  </motion.div>
+  </div>
 );
 
 /* ─── Main Section ─── */
@@ -216,13 +185,9 @@ const Experience = () => (
       <h2 className="section-title">
         <span className="gradient-text">Experience</span>
       </h2>
-      <motion.div
+      <div
         className="w-24 h-0.5 bg-gradient-to-r from-foreground/50 to-transparent mb-2 mt-2"
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.3, duration: 0.8 }}
-        style={{ transformOrigin: "left" }}
+        aria-hidden="true"
       />
       <p className="section-subtitle">
         My journey so far in tech and development.
@@ -236,16 +201,8 @@ const Experience = () => (
         {EXPERIENCE.map((entry, i) => {
           const side: "left" | "right" = i % 2 === 0 ? "left" : "right";
           return (
-            <motion.div
-              key={i}
-              initial={{
-                opacity: 0,
-                x: 0,
-                y: 20,
-              }}
-              whileInView={{ opacity: 1, x: 0, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
+            <div
+              key={entry.company}
               className={`relative flex flex-col md:flex-row items-start gap-6 ${side === "left" ? "md:flex-row" : "md:flex-row-reverse"}`}
             >
               <div className="absolute left-6 md:left-1/2 w-3 h-3 rounded-full bg-foreground border-2 border-background -translate-x-1.5 md:-translate-x-1.5 mt-8 z-10" />
@@ -259,7 +216,7 @@ const Experience = () => (
                     <SingleCard entry={entry} />
                   )}
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>

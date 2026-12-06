@@ -10,7 +10,6 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { toast } from "sonner";
 import AnimatedSection from "@/components/AnimatedSection";
 import SectionHeading from "@/components/SectionHeading";
 import {
@@ -93,7 +92,7 @@ export default function Contact() {
     }
     const remaining = 60000 - (Date.now() - lastSent.current);
     if (remaining > 0) {
-      toast.warning(
+      setError(
         `Please wait ${Math.ceil(remaining / 1000)}s before sending another message.`,
       );
       return;
@@ -109,7 +108,6 @@ export default function Contact() {
       setSent(true);
       setValues(EMPTY);
       setTouched({});
-      toast.success("Message sent successfully!");
     } catch (failure) {
       const message = request.signal.aborted
         ? "Request timed out. Please try again."
@@ -247,7 +245,7 @@ export default function Contact() {
                         <p
                           id={`error-${field}`}
                           role="alert"
-                          className="mt-1.5 text-xs text-red-500"
+                          className="mt-1.5 text-xs text-red-700 dark:text-red-300"
                         >
                           {errors[field]}
                         </p>
@@ -264,7 +262,7 @@ export default function Contact() {
                   </span>
                 </div>
                 {error && (
-                  <p role="alert" className="text-sm text-red-500">
+                  <p role="alert" className="text-sm text-red-700 dark:text-red-300">
                     {error}
                   </p>
                 )}
